@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello from my laptop</title>
+  <style>
+    body { font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem; }
+    #time { font-size: 2.5rem; }
+  </style>
+</head>
+<body>
+  <h1>You are now inside my laptop</h1>
+  <p id="time"></p>
+  <script>
+    const show = () => { document.getElementById("time").textContent = new Date().toLocaleTimeString(); };
+    show();
+    setInterval(show, 1000);
+  </script>
+</body>
+</html>

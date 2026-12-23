@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הסוכן שלי</title>
+  <style>
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #4c1d95; min-height: 100vh; color: #2e1065; line-height: 1.6; }
+    main { max-width: 32rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    section { background: #fff; border-top: 6px solid #facc15; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 1rem; color: #facc15; }
+    h2 { margin: 0 0 .5rem; font-size: 1.1rem; color: #6d28d9; }
+    p, ul { margin: 0; }
+    .dish { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem 0; }
+    .dish p { flex-basis: 100%; }
+    button { font: inherit; padding: .4rem .8rem; border: 0; border-radius: 8px; background: #facc15; color: #2e1065; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>הסוכן שלי</h1>
+    <section>
+      <h2>מי אני</h2>
+      <p>כינוי: <bdi>dana</bdi><br>תחום לימוד: סוכני AI</p>
+    </section>
+    <section>
+      <h2>מה הסוכן העתידי שלי יעשה</h2>
+      <p>הוא יעזור לי לבנות ולבדוק סוכני AI: יקרא את חומרי הקורס, יסביר מושגים, יריץ בדיקות לסוכנים שאבנה וידווח לי היכן הם טועים.</p>
+    </section>
+    <section>
+      <h2>3 כלים שהוא יצטרך</h2>
+      <ul>
+        <li>חיפוש בחומרי הקורס ובתיעוד</li>
+        <li>הרצת קוד ובדיקות בסביבה מבודדת</li>
+        <li>יומן קריאות שמראה אילו כלים הסוכן הפעיל ומה קיבל</li>
+      </ul>
+    </section>
+    <section>
+      <h2>התפריט</h2>
+      <div class="dish">
+        <span>עוגת גזר</span>
+        <button type="button" data-dish="1">יש בזה אגוזים?</button>
+        <p aria-live="polite"></p>
+      </div>
+      <div class="dish">
+        <span>סלט ירקות</span>
+        <button type="button" data-dish="2">יש בזה אגוזים?</button>
+        <p aria-live="polite"></p>
+      </div>
+      <div class="dish">
+        <span>פסטה פסטו</span>
+        <button type="button" data-dish="3">יש בזה אגוזים?</button>
+        <p aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const CHEF = "https://chef-kitchen.katereutova71.workers.dev/";
+    for (const button of document.querySelectorAll("button[data-dish]")) {
+      button.addEventListener("click", async () => {
+        const out = button.nextElementSibling;
+        out.textContent = "שואל את השף...";
+        try {
+          const response = await fetch(CHEF + "?dish=" + button.dataset.dish);
+          const data = await response.json();
+          out.textContent = data.answer ?? data.error;
+        } catch (error) {
+          console.error(error);
+          out.textContent = "לא הצלחנו להגיע למטבח. נסו שוב.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
